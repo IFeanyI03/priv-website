@@ -88,15 +88,15 @@
                         </p>
                         <ul class="space-y-3.5">
                             <li class="flex items-center gap-3 text-white/80 text-sm">
-                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs flex-shrink-0 text-white">✓</span>
+                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
                                 <span>Encrypted local-only storage</span>
                             </li>
                             <li class="flex items-center gap-3 text-white/80 text-sm">
-                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs flex-shrink-0 text-white">✓</span>
+                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
                                 <span>Intelligent form auto-fill</span>
                             </li>
                             <li class="flex items-center gap-3 text-white/80 text-sm">
-                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs flex-shrink-0 text-white">✓</span>
+                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
                                 <span>Zero-knowledge link sharing</span>
                             </li>
                         </ul>
@@ -234,7 +234,7 @@ const phraseIndex = ref(0);
 const formatPhrase = (text) => {
     return text.replace(/password/gi, (match) => {
         return `<span class="masked-word">
-                  <span class="stars">⁕⁕⁕⁕⁕⁕⁕⁕</span>
+                  <span class="stars">⁕⁕⁕⁕⁕⁕</span>
                   <span class="real-word">${match}</span>
                 </span>`;
     });
@@ -255,24 +255,29 @@ onMounted(() => {
 
 /* Masked Word Container using Grid */
 .masked-word {
-    display: inline-grid;
-    align-items: center;
-    justify-items: center;
+    position: relative;
+    display: inline-block;
     cursor: help;
     vertical-align: baseline;
 }
 
+.stars {
+    letter-spacing: 0.1em;
+}
+
 .masked-word .stars,
 .masked-word .real-word {
-    grid-area: 1 / 1;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
 }
 
 .masked-word .stars {
+    position: absolute;
+    left: 50%;
     opacity: 0.4;
     font-family: monospace;
     filter: blur(0);
-    transform: translateY(0);
+    transform: translate(-50%, 0);
     color: white;
 }
 
@@ -287,7 +292,7 @@ onMounted(() => {
 .masked-word:hover .stars {
     opacity: 0;
     filter: blur(10px);
-    transform: translateY(-15px);
+    transform: translate(-50%, -15px);
 }
 
 .masked-word:hover .real-word {

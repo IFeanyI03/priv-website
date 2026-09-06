@@ -33,7 +33,7 @@
                 <!-- Credential Header Card -->
                 <div class="apple-glass-card rounded-[32px] p-6 flex flex-col items-center text-center">
                     <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-lg border border-white/10" :style="{ backgroundColor: shareDetails?.color || '#222' }">
-                        <img v-if="shareDetails?.logo" :src="shareDetails.logo" class="w-10 h-10 object-contain drop-shadow-md" />
+                        <img v-if="shareDetails?.logo" :src="shareDetails.logo" @load="handleImageLoad" @error="handleImageError" class="w-10 h-10 object-contain drop-shadow-md" />
                         <span v-else class="text-white font-bold text-xl">{{ shareDetails?.site?.charAt(0)?.toUpperCase() || '?' }}</span>
                     </div>
                     <h2 class="text-xl font-bold text-white mb-1 tracking-tight">{{ shareDetails?.site }}</h2>
@@ -112,6 +112,20 @@ const isLoading = ref(true);
 const errorMessage = ref("");
 const shareDetails = ref(null);
 const users = ref([]);
+
+const handleImageLoad = (e) => {
+    if (shareDetails.value?.logo?.includes("faviconV2") && e.target.naturalWidth <= 16) {
+        shareDetails.value.logo = "/prive.svg";
+    }
+};
+
+const handleImageError = () => {
+    if (shareDetails.value?.logo && !shareDetails.value.logo.includes("faviconV2")) {
+        shareDetails.value.logo = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://${shareDetails.value?.site}&size=128`;
+    } else if (shareDetails.value) {
+        shareDetails.value.logo = "/prive.svg";
+    }
+};
 
 // Modal State
 const isPinModalOpen = ref(false);

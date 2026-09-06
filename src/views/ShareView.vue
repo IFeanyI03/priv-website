@@ -124,7 +124,7 @@ const handleExtensionResponse = (event) => {
                 toast.error("Vault locked", { description: "Please enter your PIN in the extension." });
             } else {
                 errorMessage.value = event.data.error || "Failed to unlock the link.";
-                toast.error("Failed to unlock link", { description: errorMessage.value });
+                toast.error(errorMessage.value);
             }
             successMessage.value = "";
         }
