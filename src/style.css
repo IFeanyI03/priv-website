@@ -98,6 +98,57 @@ body {
     line-height: 1.2;
 }
 
+/* Masked Word Reveal Effect */
+.masked-word {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    vertical-align: baseline;
+    outline: none;
+}
+
+.stars {
+    letter-spacing: 0.1em;
+}
+
+.masked-word .stars,
+.masked-word .real-word {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+}
+
+.masked-word .stars {
+    position: absolute;
+    left: 50%;
+    opacity: 0.45;
+    font-family: monospace;
+    filter: blur(0);
+    transform: translate(-50%, 0);
+    color: white;
+}
+
+.masked-word .real-word {
+    opacity: 0;
+    color: white;
+    font-family: inherit;
+    filter: blur(10px);
+    transform: translateY(15px);
+}
+
+.masked-word:hover .stars,
+.masked-word:focus .stars {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate(-50%, -15px);
+}
+
+.masked-word:hover .real-word,
+.masked-word:focus .real-word {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
 /* Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -108,3 +159,4 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+

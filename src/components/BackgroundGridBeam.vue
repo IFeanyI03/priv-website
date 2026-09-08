@@ -1,5 +1,5 @@
 <template>
-    <div :class="['relative w-full h-full bg-grid overflow-hidden', className]">
+    <div :class="['relative w-full bg-grid overflow-hidden', className]">
         <svg
             class="absolute inset-0 w-full h-full pointer-events-none z-0"
             xmlns="http://www.w3.org/2000/svg"
@@ -190,7 +190,7 @@
             />
         </svg>
 
-        <div class="relative z-10 w-full h-full">
+        <div class="relative z-10 w-full h-full flex flex-col items-center justify-center">
             <slot />
         </div>
     </div>

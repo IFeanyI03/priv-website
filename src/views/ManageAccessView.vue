@@ -1,20 +1,25 @@
 <template>
-    <BackgroundGridBeam class="min-h-screen flex flex-col items-center justify-center px-4">
+    <BackgroundGridBeam
+        className="min-h-screen flex flex-col items-center justify-start px-4 pt-28 md:pt-36 pb-20 w-full"
+    >
         <div class="max-w-xl mx-auto w-full relative z-20 animate-fade-in">
             
-            <!-- Header -->
-            <div class="flex justify-between items-center mb-8">
-                <router-link to="/" class="apple-button flex items-center gap-2 text-white/50 hover:text-white transition-colors duration-200">
-                    <span class="material-symbols-outlined text-sm">arrow_back</span>
-                    <span class="font-medium text-sm">Back</span>
-                </router-link>
-                <h1 class="text-2xl font-bold text-white tracking-tight">Manage Access</h1>
-                <div class="w-16"></div>
-            </div>
+            <!-- Hero Header -->
+            <section class="text-center mb-10">
+                <div class="w-16 h-16 rounded-3xl bg-white/[0.03] border border-white/10 flex items-center justify-center mx-auto mb-6 text-white/50">
+                    <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
+                </div>
+                <h1 class="display-title text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+                    Manage Access
+                </h1>
+                <p class="text-white/50 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+                    Review and revoke access permissions granted to users for this shared credential.
+                </p>
+            </section>
 
-            <!-- Loading State -->
-            <div v-if="isLoading" class="flex flex-col items-center justify-center py-20 gap-4">
-                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white/40"></div>
+            <!-- Loading State with Beam Spinner -->
+            <div v-if="isLoading" class="flex flex-col items-center justify-center py-20 gap-5">
+                <BeamSpinner icon="sync" size="md" />
                 <p class="text-white/40 text-sm">Connecting to Privé extension…</p>
             </div>
             
@@ -77,6 +82,17 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Unified Bottom Back to Home matching Delete Account -->
+            <div class="text-center pt-8">
+                <router-link
+                    to="/"
+                    class="apple-button inline-flex items-center gap-2 px-8 py-3.5 text-white font-semibold text-base rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                >
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    <span>Back to Home</span>
+                </router-link>
+            </div>
         </div>
         
         <PinModal 
@@ -93,6 +109,7 @@
 import { ref, onMounted } from "vue";
 import { useHead } from "@unhead/vue";
 import BackgroundGridBeam from "../components/BackgroundGridBeam.vue";
+import BeamSpinner from "../components/BeamSpinner.vue";
 import PinModal from "../components/PinModal.vue";
 import { toast } from 'vue-sonner';
 

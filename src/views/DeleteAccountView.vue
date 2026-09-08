@@ -37,7 +37,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-red-400 font-bold mt-0.5">✕</span>
-                                <span>All saved passwords stored in your encrypted vault</span>
+                                <span v-html="formatPhrase('All saved passwords stored in your encrypted vault')"></span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-red-400 font-bold mt-0.5">✕</span>
@@ -103,7 +103,7 @@
                         :key="faq.q"
                         class="apple-glass-card p-6 rounded-[28px]"
                     >
-                        <h3 class="font-semibold text-white mb-2 text-base tracking-tight">{{ faq.q }}</h3>
+                        <h3 class="font-semibold text-white mb-2 text-base tracking-tight" v-html="formatPhrase(faq.q)"></h3>
                         <p class="text-white/50 text-sm leading-relaxed">{{ faq.a }}</p>
                     </div>
                 </div>
@@ -128,6 +128,7 @@
 
 <script setup>
 import { useHead } from "@unhead/vue";
+import { formatPhrase } from "../utils/formatPhrase.js";
 
 useHead({
     title: "Delete Account",

@@ -1,22 +1,38 @@
 <template>
     <BackgroundGridBeam
-        class="min-h-screen flex flex-col items-center justify-center px-4"
+        className="min-h-screen flex flex-col items-center justify-start px-4 pt-28 md:pt-36 pb-20 w-full"
     >
         <div
-            class="max-w-md mx-auto w-full text-center relative z-20"
+            class="max-w-md mx-auto w-full text-center relative z-20 animate-fade-in"
         >
-            <div class="apple-glass-card rounded-[32px] p-8 md:p-10 space-y-6">
-                <!-- Loading State -->
+            <!-- Hero Header -->
+            <section class="text-center mb-10">
+                <div class="w-16 h-16 rounded-3xl bg-white/[0.03] border border-white/10 flex items-center justify-center mx-auto mb-6 text-white/50">
+                    <span class="material-symbols-outlined text-3xl">share</span>
+                </div>
+                <h1 class="display-title text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+                    Secure Share
+                </h1>
+                <p class="text-white/50 text-base md:text-lg max-w-sm mx-auto leading-relaxed">
+                    Zero-knowledge link access. Securely connect your Privé extension to receive this credential.
+                </p>
+            </section>
+
+            <!-- Card: Red alert box on error, apple-glass-card on loading/success -->
+            <div
+                :class="[
+                    'rounded-[32px] p-8 md:p-10 space-y-6 transition-all duration-300',
+                    errorMessage
+                        ? 'bg-red-500/10 border border-red-500/25 backdrop-blur-xl shadow-[0_20px_40px_-15px_rgba(239,68,68,0.2)]'
+                        : 'apple-glass-card'
+                ]"
+            >
+                <!-- Loading State with Beam Spinner -->
                 <div
                     v-if="!errorMessage && !successMessage"
                     class="relative flex justify-center items-center py-4"
                 >
-                    <div
-                        class="animate-spin rounded-full h-14 w-14 border-t-2 border-b-2 border-white/40"
-                    ></div>
-                    <div class="absolute">
-                        <span class="material-symbols-outlined text-white text-2xl">lock</span>
-                    </div>
+                    <BeamSpinner icon="lock" size="md" />
                 </div>
 
                 <!-- Success State Icon -->
@@ -26,7 +42,7 @@
                     </div>
                 </div>
 
-                <!-- Error State Icon (Preserved Red for Alert) -->
+                <!-- Error State Icon -->
                 <div v-else-if="errorMessage" class="flex justify-center py-2">
                     <div class="w-14 h-14 rounded-full border border-red-500/30 bg-red-500/10 flex items-center justify-center text-red-400 shadow-[0_0_24px_rgba(239,68,68,0.2)]">
                         <span class="material-symbols-outlined text-3xl">gpp_maybe</span>
@@ -53,16 +69,17 @@
                         }}
                     </p>
                 </div>
+            </div>
 
-                <div v-if="errorMessage" class="pt-2">
-                    <router-link
-                        to="/"
-                        class="apple-button inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border border-white/15 bg-white/10 text-white text-xs font-semibold hover:bg-white/20"
-                    >
-                        <span class="material-symbols-outlined text-xs">arrow_back</span>
-                        <span>Back to Home</span>
-                    </router-link>
-                </div>
+            <!-- Single Bottom Back to Home button matching Delete Account -->
+            <div class="text-center pt-8">
+                <router-link
+                    to="/"
+                    class="apple-button inline-flex items-center gap-2 px-8 py-3.5 text-white font-semibold text-base rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                >
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    <span>Back to Home</span>
+                </router-link>
             </div>
         </div>
     </BackgroundGridBeam>
@@ -73,6 +90,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { useHead } from "@unhead/vue";
 import { toast } from "vue-sonner";
 import BackgroundGridBeam from "../components/BackgroundGridBeam.vue";
+import BeamSpinner from "../components/BeamSpinner.vue";
 
 useHead({
     title: "Secure Share Access",

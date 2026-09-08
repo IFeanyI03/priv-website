@@ -2,11 +2,11 @@
     <div
         class="min-h-screen relative bg-[#050505] text-white font-titillium selection:bg-white/20 selection:text-white overflow-y-auto overflow-x-hidden"
     >
-        <main class="pt-28 md:pt-36">
+        <div class="w-full">
             <BackgroundGridBeam
-                className="flex flex-col items-center gap-10 justify-center min-h-[70vh] px-6 text-center w-full"
+                className="flex flex-col items-center justify-center min-h-screen h-screen min-h-[100dvh] h-[100dvh] px-6 text-center w-full"
             >
-                <div class="relative z-20 flex flex-col gap-8 max-w-4xl mx-auto">
+                <div class="relative z-20 flex flex-col gap-8 max-w-4xl mx-auto pt-16 md:pt-14">
                     <div
                         class="mx-auto h-fit md:h-44 flex items-center justify-center"
                     >
@@ -79,13 +79,14 @@
                         <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white tracking-tight">
                             About Privé Extension
                         </h2>
-                        <p class="text-white/60 leading-relaxed text-base mb-8">
-                            Privé is a local-first password vault designed to
-                            give you absolute control over your digital keys. By
-                            combining military-grade encryption with the
-                            convenience of a browser extension, we enable you
-                            to:
-                        </p>
+                        <p
+                            class="text-white/60 leading-relaxed text-base mb-8"
+                            v-html="
+                                formatPhrase(
+                                    'Privé is a local-first password vault designed to give you absolute control over your digital keys. By combining military-grade encryption with the convenience of a browser extension, we enable you to:'
+                                )
+                            "
+                        ></p>
                         <ul class="space-y-3.5">
                             <li class="flex items-center gap-3 text-white/80 text-sm">
                                 <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
@@ -140,11 +141,14 @@
                                     <h4 class="font-semibold text-white mb-1 text-base">
                                         Zero-Knowledge Sync
                                     </h4>
-                                    <p class="text-white/50 text-sm leading-relaxed">
-                                        Data is encrypted with your Master PIN
-                                        locally. We never see your raw
-                                        passwords.
-                                    </p>
+                                    <p
+                                        class="text-white/50 text-sm leading-relaxed"
+                                        v-html="
+                                            formatPhrase(
+                                                'Data is encrypted with your Master PIN locally. We never see your raw passwords.'
+                                            )
+                                        "
+                                    ></p>
                                 </div>
                             </div>
                             <div class="flex gap-4 items-start">
@@ -165,15 +169,15 @@
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
 import { useHead } from "@unhead/vue";
-// FIXED: Ensure this points to your new Grid Beam component file
 import BackgroundGridBeam from "../components/BackgroundGridBeam.vue";
+import { formatPhrase } from "../utils/formatPhrase.js";
 
 useHead({
   title: 'The Most Secure Password Manager Extension',
@@ -231,14 +235,7 @@ const features = [
 
 const phraseIndex = ref(0);
 
-const formatPhrase = (text) => {
-    return text.replace(/password/gi, (match) => {
-        return `<span class="masked-word">
-                  <span class="stars">⁕⁕⁕⁕⁕⁕</span>
-                  <span class="real-word">${match}</span>
-                </span>`;
-    });
-};
+
 
 onMounted(() => {
     setInterval(() => {
@@ -289,13 +286,15 @@ onMounted(() => {
     transform: translateY(15px);
 }
 
-.masked-word:hover .stars {
+.masked-word:hover .stars,
+.masked-word:focus .stars {
     opacity: 0;
     filter: blur(10px);
     transform: translate(-50%, -15px);
 }
 
-.masked-word:hover .real-word {
+.masked-word:hover .real-word,
+.masked-word:focus .real-word {
     opacity: 1;
     filter: blur(0);
     transform: translateY(0);
