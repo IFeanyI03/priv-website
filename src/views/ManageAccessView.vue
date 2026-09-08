@@ -37,8 +37,8 @@
             <div v-else class="space-y-6">
                 <!-- Credential Header Card -->
                 <div class="apple-glass-card rounded-[32px] p-6 flex flex-col items-center text-center">
-                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-lg border border-white/10" :style="{ backgroundColor: shareDetails?.color || '#222' }">
-                        <img v-if="shareDetails?.logo" :src="shareDetails.logo" @load="handleImageLoad" @error="handleImageError" class="w-10 h-10 object-contain drop-shadow-md" />
+                    <div class="w-16 h-16 flex items-center justify-center text-2xl mb-4">
+                        <img v-if="shareDetails?.logo" :src="shareDetails.logo" @load="handleImageLoad" @error="handleImageError" class="w-12 h-12 object-contain drop-shadow-md" />
                         <span v-else class="text-white font-bold text-xl">{{ shareDetails?.site?.charAt(0)?.toUpperCase() || '?' }}</span>
                     </div>
                     <h2 class="text-xl font-bold text-white mb-1 tracking-tight">{{ shareDetails?.site }}</h2>

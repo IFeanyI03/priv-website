@@ -9,20 +9,6 @@
             xmlns="http://www.w3.org/2000/svg"
         >
             <defs>
-                <filter
-                    :id="`beam-glow-${uid}`"
-                    x="-50%"
-                    y="-50%"
-                    width="200%"
-                    height="200%"
-                >
-                    <feGaussianBlur stdDeviation="2.5" result="blur" />
-                    <feComposite
-                        in="SourceGraphic"
-                        in2="blur"
-                        operator="over"
-                    />
-                </filter>
                 <linearGradient
                     :id="`beam-grad-${uid}`"
                     x1="0%"
@@ -31,34 +17,52 @@
                     y2="100%"
                 >
                     <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-                    <stop offset="35%" stop-color="#52525b" stop-opacity="0.25" />
-                    <stop offset="70%" stop-color="#a1a1aa" stop-opacity="0.6" />
-                    <stop offset="95%" stop-color="#ffffff" stop-opacity="1" />
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8" />
+                    <stop offset="30%" stop-color="#52525b" stop-opacity="0.15" />
+                    <stop offset="65%" stop-color="#a1a1aa" stop-opacity="0.5" />
+                    <stop offset="90%" stop-color="#ffffff" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
                 </linearGradient>
             </defs>
 
-            <!-- Background stationary subtle ring track -->
-            <circle
-                cx="32"
-                cy="32"
-                r="25"
-                stroke="rgba(255, 255, 255, 0.08)"
-                stroke-width="2.5"
-            />
-
-            <!-- Glowing beam arc: rotates forward, glows, then reverses back -->
+            <!-- Rotating beam group: pure vector layered bloom - zero raster filter bounding boxes -->
             <g class="beam-rotating-group">
+                <!-- Layer 1: Wide soft aura bloom -->
                 <circle
                     cx="32"
                     cy="32"
-                    r="25"
+                    r="24"
                     :stroke="`url(#beam-grad-${uid})`"
-                    stroke-width="3"
+                    stroke-width="7"
                     stroke-linecap="round"
-                    stroke-dasharray="157"
-                    stroke-dashoffset="65"
-                    :filter="`url(#beam-glow-${uid})`"
+                    stroke-dasharray="151"
+                    stroke-dashoffset="60"
+                    opacity="0.16"
+                />
+
+                <!-- Layer 2: Mid glow halo -->
+                <circle
+                    cx="32"
+                    cy="32"
+                    r="24"
+                    :stroke="`url(#beam-grad-${uid})`"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="151"
+                    stroke-dashoffset="60"
+                    opacity="0.4"
+                />
+
+                <!-- Layer 3: Crisp core beam arc -->
+                <circle
+                    cx="32"
+                    cy="32"
+                    r="24"
+                    :stroke="`url(#beam-grad-${uid})`"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="151"
+                    stroke-dashoffset="60"
+                    opacity="1"
                 />
             </g>
         </svg>
@@ -106,6 +110,7 @@ const sizeClasses = computed(() => {
 
 <style scoped>
 .beam-rotating-group {
+    transform-box: view-box;
     transform-origin: 32px 32px;
     animation: beam-sweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -113,19 +118,19 @@ const sizeClasses = computed(() => {
 @keyframes beam-sweep {
     0% {
         transform: rotate(0deg);
-        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.35));
+        opacity: 0.75;
     }
     45% {
         transform: rotate(290deg);
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.6));
+        opacity: 1;
     }
     55% {
         transform: rotate(290deg);
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.6));
+        opacity: 1;
     }
     100% {
         transform: rotate(0deg);
-        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.35));
+        opacity: 0.75;
     }
 }
 </style>

@@ -18,8 +18,25 @@
                 </p>
             </section>
 
-            <!-- Card: Red alert box on error, apple-glass-card on loading/success -->
+            <!-- Loading State with Beam Spinner: Clean, floating, no background card or boxy border -->
             <div
+                v-if="!errorMessage && !successMessage"
+                class="flex flex-col items-center justify-center py-12 gap-5 text-center"
+            >
+                <BeamSpinner icon="lock" size="md" />
+                <div class="flex flex-col gap-2 text-center">
+                    <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
+                        Unlocking secure access...
+                    </h2>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Please wait while Privé securely routes your credential.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Result Card: Red alert box on error, or apple-glass-card on success -->
+            <div
+                v-else
                 :class="[
                     'rounded-[32px] p-8 md:p-10 space-y-6 transition-all duration-300',
                     errorMessage
@@ -27,16 +44,8 @@
                         : 'apple-glass-card'
                 ]"
             >
-                <!-- Loading State with Beam Spinner -->
-                <div
-                    v-if="!errorMessage && !successMessage"
-                    class="relative flex justify-center items-center py-4"
-                >
-                    <BeamSpinner icon="lock" size="md" />
-                </div>
-
                 <!-- Success State Icon -->
-                <div v-else-if="successMessage" class="flex justify-center py-2">
+                <div v-if="successMessage" class="flex justify-center py-2">
                     <div class="w-14 h-14 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white shadow-[0_0_24px_rgba(255,255,255,0.2)]">
                         <span class="material-symbols-outlined text-3xl">check</span>
                     </div>
@@ -51,22 +60,10 @@
 
                 <div class="flex flex-col gap-2 text-center">
                     <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">
-                        {{
-                            successMessage
-                                ? "Secure Connection Established"
-                                : errorMessage
-                                ? "Access Denied"
-                                : "Unlocking secure access..."
-                        }}
+                        {{ successMessage ? "Secure Connection Established" : "Access Denied" }}
                     </h2>
                     <p class="text-white/50 text-sm leading-relaxed">
-                        {{
-                            successMessage
-                                ? successMessageText
-                                : errorMessage
-                                ? errorMessage
-                                : "Please wait while Privé securely routes your credential."
-                        }}
+                        {{ successMessage ? successMessageText : errorMessage }}
                     </p>
                 </div>
             </div>
