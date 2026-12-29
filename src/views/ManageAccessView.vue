@@ -1,115 +1,69 @@
 <template>
-    <BackgroundGridBeam
-        className="min-h-screen flex flex-col items-center justify-start px-4 pt-28 md:pt-36 pb-20 w-full"
-    >
-        <div class="max-w-xl mx-auto w-full relative z-20 animate-fade-in">
-            
-            <!-- Hero Header -->
-            <section class="text-center mb-10">
-                <div class="w-16 h-16 rounded-3xl bg-white/[0.03] border border-white/10 flex items-center justify-center mx-auto mb-6 text-white/50">
-                    <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
-                </div>
-                <h1 class="display-title text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
-                    Manage Access
-                </h1>
-                <p class="text-white/50 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-                    Review and revoke access permissions granted to users for this shared credential.
-                </p>
-            </section>
+    <div class="page">
+        <PageHeader title="Manage access">Remove anyone who no longer needs this login.</PageHeader>
 
-            <!-- Loading State with Beam Spinner -->
-            <div v-if="isLoading" class="flex flex-col items-center justify-center py-20 gap-5">
-                <BeamSpinner icon="sync" size="md" />
-                <p class="text-white/40 text-sm">Connecting to Privé extension…</p>
-            </div>
-            
-            <!-- Error State -->
-            <div v-else-if="errorMessage" class="bg-red-500/10 border border-red-500/25 backdrop-blur-xl rounded-[28px] p-8 text-center shadow-[0_20px_40px_-15px_rgba(239,68,68,0.2)]">
-                <span class="material-symbols-outlined text-red-400 block mb-3 text-4xl">error</span>
-                <h3 class="text-white font-semibold text-lg mb-2">Something went wrong</h3>
-                <p class="text-white/70 text-sm leading-relaxed whitespace-pre-line">{{ errorMessage }}</p>
-                <button @click="retry" class="apple-button mt-6 px-6 py-2 rounded-full border border-white/20 bg-white/10 text-white text-sm hover:bg-white/20">
-                    Try Again
-                </button>
-            </div>
-
-            <!-- Content -->
-            <div v-else class="space-y-6">
-                <!-- Credential Header Card -->
-                <div class="apple-glass-card rounded-[32px] p-6 flex flex-col items-center text-center">
-                    <div class="w-16 h-16 flex items-center justify-center text-2xl mb-4">
-                        <img v-if="shareDetails?.logo" :src="shareDetails.logo" @load="handleImageLoad" @error="handleImageError" class="w-12 h-12 object-contain drop-shadow-md" />
-                        <span v-else class="text-white font-bold text-xl">{{ shareDetails?.site?.charAt(0)?.toUpperCase() || '?' }}</span>
-                    </div>
-                    <h2 class="text-xl font-bold text-white mb-1 tracking-tight">{{ shareDetails?.site }}</h2>
-                    <p class="text-white/50 text-sm">{{ shareDetails?.username }}</p>
-                </div>
-
-                <!-- Users List -->
-                <div>
-                    <h3 class="text-white/40 font-semibold text-xs uppercase tracking-widest mb-4 px-2">People with Access · {{ users.length }}</h3>
-                    
-                    <div class="apple-glass-card rounded-[32px] overflow-hidden">
-                        
-                        <div v-if="users.length === 0" class="p-10 text-center">
-                            <span class="material-symbols-outlined text-white/20 block mb-2 text-3xl">group</span>
-                            <p class="text-white/40 text-sm">No one has accessed this credential yet.</p>
-                        </div>
-
-                        <TransitionGroup name="user-list" tag="div">
-                            <div v-for="(user, index) in users" :key="user.id" 
-                                 class="p-4 flex items-center justify-between group transition-colors duration-150 hover:bg-white/[0.03]"
-                                 :class="{ 'border-t border-white/[0.06]': index > 0 }">
-                                
-                                <div class="flex items-center gap-4 min-w-0">
-                                    <div class="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex-shrink-0 flex items-center justify-center text-white/70 overflow-hidden">
-                                        <img v-if="user.avatar" :src="user.avatar" class="w-full h-full object-cover" />
-                                        <span v-else class="text-base font-medium uppercase">{{ (user.first_name?.[0] || user.email?.[0] || 'U') }}</span>
-                                    </div>
-                                    <div class="flex flex-col min-w-0">
-                                        <span class="text-white font-medium text-sm truncate">{{ user.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : (user.email || 'Unknown User') }}</span>
-                                        <span v-if="user.email" class="text-white/35 text-xs truncate">{{ user.email }}</span>
-                                    </div>
-                                </div>
-                                
-                                <button @click="removeUser(user.id)" 
-                                        class="apple-button w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-white/30 hover:bg-red-500/15 hover:text-red-400"
-                                        title="Revoke Access">
-                                    <span class="material-symbols-outlined text-sm">close</span>
-                                </button>
-                            </div>
-                        </TransitionGroup>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Unified Bottom Back to Home matching Delete Account -->
-            <div class="text-center pt-8">
-                <router-link
-                    to="/"
-                    class="apple-button inline-flex items-center gap-2 px-8 py-3.5 text-white font-semibold text-base rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-                >
-                    <span class="material-symbols-outlined text-sm">arrow_back</span>
-                    <span>Back to Home</span>
-                </router-link>
-            </div>
+        <div v-if="isLoading" class="card !p-10 grid justify-items-center text-center">
+            <ShapeLoader label="Connecting to Privé" />
+            <p class="mt-6 text-on-surface-variant">Connecting to the Privé extension…</p>
         </div>
-        
-        <PinModal 
-            v-model:isOpen="isPinModalOpen" 
+
+        <div v-else-if="errorMessage" class="card !p-10 grid justify-items-center text-center" role="alert">
+            <span class="avatar !w-14 !h-14 !bg-error-container !text-on-error-container"><span class="icon !text-[28px]">error</span></span>
+            <h2 class="section-title mt-5">Something went wrong</h2>
+            <p class="mt-1 text-on-surface-variant whitespace-pre-line">{{ errorMessage }}</p>
+            <button class="btn btn-filled mt-6" @click="retry">Try again</button>
+        </div>
+
+        <div v-else>
+            <div class="flex items-center gap-4 p-5 rounded-[24px] bg-secondary-container text-on-secondary-container">
+                <span class="avatar">
+                    <img v-if="shareDetails?.logo" :src="shareDetails.logo" alt="" class="w-5 h-5 object-contain" @load="handleImageLoad" @error="handleImageError" />
+                    <span v-else>{{ shareDetails?.site?.charAt(0)?.toUpperCase() || '?' }}</span>
+                </span>
+                <div class="min-w-0">
+                    <h2 class="font-semibold truncate">{{ shareDetails?.site }}</h2>
+                    <p class="text-[15px] truncate">{{ shareDetails?.username }}</p>
+                </div>
+            </div>
+
+            <h3 class="mt-5 mb-1.5 mx-1 text-[15px] font-semibold text-primary">
+                {{ users.length === 1 ? "1 person has access" : `${users.length} people have access` }}
+            </h3>
+            <p v-if="users.length === 0" class="card text-center text-on-surface-variant">No one has opened this link yet.</p>
+            <TransitionGroup v-else name="user-list" tag="ul" class="group-list">
+                <li v-for="user in users" :key="user.id" class="flex items-center gap-3 px-3 py-2 min-h-[56px]">
+                    <span class="avatar">
+                        <img v-if="user.avatar" :src="user.avatar" alt="" class="w-full h-full object-cover" />
+                        <span v-else class="uppercase">{{ user.first_name?.[0] || user.email?.[0] || 'U' }}</span>
+                    </span>
+                    <span class="flex-1 min-w-0">
+                        <strong class="block font-semibold truncate">{{ user.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : (user.email || 'Unknown user') }}</strong>
+                        <span v-if="user.email" class="block text-[15px] text-on-surface-variant truncate">{{ user.email }}</span>
+                    </span>
+                    <button class="icon-btn" title="Remove access" :aria-label="`Remove access for ${user.first_name || user.email || 'this person'}`" @click="removeUser(user.id)">
+                        <span class="icon">close</span>
+                    </button>
+                </li>
+            </TransitionGroup>
+        </div>
+
+        <router-link to="/" class="btn btn-tonal mt-6"><span class="icon !text-[18px]">arrow_back</span>Back to home</router-link>
+
+        <PinModal
+            v-model:isOpen="isPinModalOpen"
             ref="pinModalRef"
-            title="Confirm Revocation"
-            description="Please enter your Master PIN to confirm removing this user."
+            title="Remove this person?"
+            message="They’ll lose access to this login. Enter your Master PIN to confirm."
             @confirm="handlePinConfirm"
         />
-    </BackgroundGridBeam>
+    </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
 import { useHead } from "@unhead/vue";
-import BackgroundGridBeam from "../components/BackgroundGridBeam.vue";
-import BeamSpinner from "../components/BeamSpinner.vue";
+import PageHeader from "../components/PageHeader.vue";
+import ShapeLoader from "../components/ShapeLoader.vue";
 import PinModal from "../components/PinModal.vue";
 import { toast } from 'vue-sonner';
 
@@ -257,8 +211,7 @@ const removeUser = (userId) => {
 
 const handlePinConfirm = async (pin) => {
     if (pin.length < 4) {
-        toast.error("Incomplete PIN", { description: "Please enter your 4-digit Master PIN." });
-        pinModalRef.value?.showError();
+        pinModalRef.value?.showError("Enter all four digits.");
         return;
     }
 
@@ -270,8 +223,8 @@ const handlePinConfirm = async (pin) => {
         });
 
         if (!unlockRes || !unlockRes.success) {
-            toast.error("Incorrect PIN");
-            pinModalRef.value?.showError();
+            const reason = unlockRes?.error;
+            pinModalRef.value?.showError(!reason || reason === "Incorrect PIN" ? undefined : reason);
             return;
         }
 
@@ -287,16 +240,14 @@ const handlePinConfirm = async (pin) => {
             setTimeout(() => {
                 isPinModalOpen.value = false;
                 users.value = users.value.filter(u => u.id !== pendingUserId.value);
-                toast.success("Access Revoked", { description: "The user has been successfully removed." });
+                toast.success("Access removed");
                 pendingUserId.value = null;
             }, 400);
         } else {
-            toast.error("Failed to remove user", { description: response?.error || "Unknown error" });
-            pinModalRef.value?.showError();
+            pinModalRef.value?.showError(response?.error || "Could not remove this person.");
         }
     } catch (err) {
-        toast.error("Connection Error", { description: "Extension is not responding." });
-        pinModalRef.value?.showError();
+        pinModalRef.value?.showError("Privé isn’t responding. Try again.");
     }
 };
 
@@ -317,14 +268,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.animate-fade-in {
-    animation: fadeInUp 0.5s ease-out both;
-}
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
 .user-list-enter-active {
     transition: all 0.35s ease;
 }

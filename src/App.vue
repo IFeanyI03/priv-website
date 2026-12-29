@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Toaster } from 'vue-sonner'
 import { useHead } from '@unhead/vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 useHead({
   titleTemplate: (title) => title ? `${title} | Privé` : 'Privé | Security Made Simple',
@@ -20,60 +21,68 @@ useHead({
     { rel: 'canonical', href: 'https://prive-extension.com' }
   ]
 })
+
+// The bar shrinks while scrolling down and opens again on the way up.
+const compact = ref(false)
+const menuOpen = ref(false)
+let last = 0
+const onScroll = () => {
+  const top = window.scrollY
+  if (Math.abs(top - last) < 4 && top > 40) return
+  compact.value = top > 40 && top > last
+  if (compact.value) menuOpen.value = false
+  last = top
+}
+const onKey = (e) => { if (e.key === 'Escape') menuOpen.value = false }
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKey)
+})
+
+const dev = 'https://portfolio-ifeanyi03s.vercel.app/'
+const store = 'https://chromewebstore.google.com/detail/ddfeinomekibmkeoekajdeconmeielfh'
 </script>
 
 <template>
-    <div
-        class="min-h-screen bg-[#050505] text-white font-titillium selection:bg-white/20 selection:text-white flex flex-col"
-    >
-        <Toaster 
-            position="bottom-right" 
-            theme="dark" 
+    <div class="min-h-screen flex flex-col">
+        <Toaster
+            position="bottom-center"
             :toastOptions="{
                 style: {
-                    background: 'rgba(20, 20, 22, 0.95)',
-                    backdropFilter: 'blur(20px)',
-                    color: 'white',
-                    borderRadius: '16px',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    fontFamily: '&quot;Titillium Web&quot;, sans-serif',
-                    padding: '14px 18px',
-                    fontSize: '14px',
-                    minHeight: 'auto',
-                    boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.8)'
+                    background: 'var(--inverse-surface)',
+                    color: 'var(--inverse-on-surface)',
+                    border: 0,
+                    borderRadius: '14px',
+                    fontFamily: 'inherit',
+                    fontSize: '13px',
+                    padding: '13px 16px'
                 },
-                classNames: {
-                    toast: 'group',
-                    title: 'text-[14px] font-semibold text-white tracking-tight',
-                    description: 'text-[12px] text-white/60',
-                    error: '!border-[#ef4444]',
-                    warning: '!border-[#f59e0b]',
-                    success: '!border-white/80',
-                    info: '!border-white/30'
-                }
+                classNames: { description: '!text-inherit opacity-80' }
             }"
         />
-        <header
-            class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-16 py-4 backdrop-blur-2xl bg-[#050505]/65 border-b border-white/[0.07] transition-all"
-        >
-            <router-link to="/" class="flex items-center group">
-                <img
-                    src="/prive.svg"
-                    alt="Privé Logo"
-                    class="h-9 md:h-12 transition-transform duration-200 ease-out group-hover:scale-105 active:scale-95"
-                />
-            </router-link>
-            <a
-                href="https://portfolio-ifeanyi03s.vercel.app/"
-                target="_blank"
-                class="apple-button px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/20 text-sm font-medium text-white/60 hover:text-white transition-all flex items-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-            >
-                Meet the Dev
-                <span class="material-symbols-outlined text-xs">north_east</span>
-            </a>
+        <header :class="['bar', { compact }]" @focusin="compact = false">
+            <router-link to="/" class="brand"><img src="/prive.svg" alt="" /><span>Privé</span></router-link>
+            <nav>
+                <router-link to="/how-to-use">How to use</router-link>
+                <router-link to="/privacy">Privacy</router-link>
+                <a :href="dev" target="_blank" rel="noopener">Meet the developer</a>
+            </nav>
+            <a :href="store" target="_blank" rel="noopener" class="btn btn-filled">Add to browser</a>
+            <button class="menu-btn icon-btn" aria-label="Menu" aria-controls="menu" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
+                <span class="icon">{{ menuOpen ? "close" : "menu" }}</span>
+            </button>
+            <nav v-if="menuOpen" id="menu" class="menu" @click="menuOpen = false">
+                <router-link to="/how-to-use">How to use</router-link>
+                <router-link to="/privacy">Privacy</router-link>
+                <a :href="dev" target="_blank" rel="noopener">Meet the developer</a>
+            </nav>
         </header>
 
-        <main class="z-20">
+        <main class="flex-1 pt-28">
             <router-view v-slot="{ Component }">
                 <transition name="page-fade" mode="out-in">
                     <component :is="Component" />
@@ -81,61 +90,64 @@ useHead({
             </router-view>
         </main>
 
-        <footer class="py-12 z-20 mt-auto text-center border-t border-white/[0.06] bg-[#050505]/40 backdrop-blur-sm">
-            <div class="flex flex-col items-center gap-3">
-                <p class="text-white/30 text-xs tracking-widest uppercase font-semibold">
-                    &copy; 2026 PRIVÉ EXTENSION. SECURE BY DESIGN.
-                </p>
-                <div class="flex flex-wrap justify-center gap-4 md:gap-6 text-sm">
-                    <router-link
-                        to="/how-to-use"
-                        class="text-white/40 hover:text-white tracking-normal transition-colors underline-offset-4 hover:underline"
-                    >
-                        How to Use
-                    </router-link>
-                    <router-link
-                        to="/privacy"
-                        class="text-white/40 hover:text-white tracking-normal transition-colors underline-offset-4 hover:underline"
-                    >
-                        Privacy Policy
-                    </router-link>
-                    <router-link
-                        to="/delete-account"
-                        class="text-white/40 hover:text-white tracking-normal transition-colors underline-offset-4 hover:underline"
-                    >
-                        Delete Account
-                    </router-link>
-                </div>
-            </div>
+        <footer class="px-6 py-10 text-center text-base text-on-surface-variant">
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold">
+                <router-link to="/how-to-use" class="hover:underline underline-offset-4">How to use</router-link>
+                <router-link to="/privacy" class="hover:underline underline-offset-4">Privacy policy</router-link>
+                <router-link to="/delete-account" class="hover:underline underline-offset-4">Delete account</router-link>
+            </nav>
+            <p class="mt-3">&copy; 2026 Privé Extension</p>
         </footer>
     </div>
 </template>
 
-<style>
-/* Global Font */
-.font-titillium {
-    font-family: "Titillium Web", sans-serif;
+<style scoped>
+.bar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    padding: 0 8px 0 22px;
+    translate: -50%;
+    border-radius: 32px;
+    background: var(--surface-container-highest);
+    box-shadow: var(--float);
+    white-space: nowrap;
+    transition: height var(--move), padding var(--move);
 }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+.brand img { width: 30px; height: 30px; transition: width var(--move); }
+nav a { display: inline-block; }
+.menu-btn { display: none; }
+.bar nav:not(.menu) { margin-left: 12px; display: flex; max-width: 370px; overflow: hidden; transition: max-width var(--move), opacity .15s, visibility .3s; }
+.bar nav a { padding: 8px 16px; border-radius: 20px; color: var(--on-surface-variant); font-size: 16px; font-weight: 600; }
+.bar nav a:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+.bar nav .router-link-active { color: var(--primary); }
+.bar .btn { height: 48px; margin-left: 14px; padding: 0 24px; font-size: 16px; transition: height var(--move), padding var(--move), border-radius var(--spring); }
+.compact { height: 52px; padding: 0 6px 0 16px; }
+.compact .brand { font-size: 17px; }
+.compact .brand img { width: 24px; }
+.compact nav:not(.menu) { max-width: 0; margin-left: 0; opacity: 0; visibility: hidden; }
+.compact .btn { height: 40px; padding: 0 16px; font-size: 14.5px; }
+@media (max-width: 640px) {
+    .bar nav:not(.menu) { display: none; }
+    .bar:not(.compact) .menu-btn { display: grid; width: 44px; height: 44px; margin-left: 4px; }
+    .bar .btn { padding: 0 18px; }
+    .menu { position: absolute; top: calc(100% + 8px); right: 0; display: grid; min-width: 220px; padding: 8px; border-radius: 24px; background: var(--surface-container-highest); box-shadow: var(--float); }
+    .bar .menu a { padding: 13px 16px; font-size: 17px; }
+}
+</style>
 
-/* Page Transition: Apple fluid critically damped curve */
+<style>
 .page-fade-enter-active,
 .page-fade-leave-active {
-    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity .2s, transform .25s cubic-bezier(.16, 1, .3, 1);
 }
-.page-fade-enter-from {
-    opacity: 0;
-    transform: translateY(6px);
-}
-.page-fade-leave-to {
-    opacity: 0;
-    transform: translateY(-6px);
-}
-
-/* Material Symbols */
-.material-symbols-outlined {
-    font-size: 16px;
-}
-.material-symbols-outlined-large {
-    font-size: 48px;
-}
+.page-fade-enter-from { opacity: 0; transform: translateY(6px); }
+.page-fade-leave-to { opacity: 0; }
 </style>

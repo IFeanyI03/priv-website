@@ -1,182 +1,66 @@
 <template>
-    <div
-        class="min-h-screen relative bg-[#050505] text-white font-titillium selection:bg-white/20 selection:text-white overflow-y-auto overflow-x-hidden"
-    >
-        <div class="w-full">
-            <BackgroundGridBeam
-                className="flex flex-col items-center justify-center min-h-screen h-screen min-h-[100dvh] h-[100dvh] px-6 text-center w-full"
-            >
-                <div class="relative z-20 flex flex-col gap-8 max-w-4xl mx-auto pt-16 md:pt-14">
-                    <div
-                        class="mx-auto h-fit md:h-44 flex items-center justify-center"
-                    >
-                        <h1
-                            class="display-title text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-tight text-white"
-                        >
-                            <transition name="fade-slide" mode="out-in">
-                                <span :key="phraseIndex" class="inline-block">
-                                    <span
-                                        v-html="
-                                            formatPhrase(phrases[phraseIndex])
-                                        "
-                                    ></span>
-                                </span>
-                            </transition>
-                        </h1>
-                    </div>
-
-                    <div class="relative z-20 flex justify-center">
-                        <a
-                            href="https://chromewebstore.google.com/detail/ddfeinomekibmkeoekajdeconmeielfh"
-                            target="_blank"
-                            class="apple-button inline-flex items-center gap-2.5 px-8 py-3.5 text-white font-semibold text-base rounded-full border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_32px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-                        >
-                            <span>Add to Browser</span>
-                            <span class="material-symbols-outlined text-sm">north_east</span>
-                        </a>
-                    </div>
-                </div>
-            </BackgroundGridBeam>
-
-            <!-- FEATURES SECTION -->
-            <section
-                class="grid grid-cols-1 md:grid-cols-3 gap-6 px-6 md:px-20 py-24 bg-[#0a0a0a]/40 relative z-10 border-t border-white/[0.06]"
-            >
-                <div
-                    v-for="feature in features"
-                    :key="feature.title"
-                    class="p-8 rounded-[32px] apple-glass-card group text-left flex flex-col justify-between"
+    <div class="max-w-[1840px] mx-auto px-3 md:px-[clamp(12px,1.7vw,28px)] space-y-4">
+        <section class="hero">
+            <div class="py-14">
+                <h1>
+                    <transition name="phrase" mode="out-in">
+                        <span :key="phraseIndex" class="block" v-html="formatPhrase(phrases[phraseIndex])"></span>
+                    </transition>
+                </h1>
+                <a
+                    href="https://chromewebstore.google.com/detail/ddfeinomekibmkeoekajdeconmeielfh"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn"
                 >
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-6 text-white group-hover:bg-white/[0.08] transition-colors">
-                            <span class="material-symbols-outlined text-2xl">{{ feature.icon }}</span>
-                        </div>
-                        <h3 class="text-white font-bold mb-3 text-xl tracking-tight">
-                            {{ feature.title }}
-                        </h3>
-                        <p
-                            class="text-white/60 text-sm leading-relaxed"
-                            v-html="formatPhrase(feature.desc)"
-                        ></p>
-                    </div>
-                </div>
-            </section>
+                    Add to browser
+                </a>
+            </div>
+            <PopupPreview class="hero-popup" />
+        </section>
 
-            <!-- SECURITY & ABOUT SECTION -->
-            <section class="max-w-6xl mx-auto px-6 md:px-12 py-24 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- About Card -->
-                    <div
-                        class="p-8 md:p-10 rounded-[36px] apple-glass-card text-left"
-                    >
-                        <div
-                            class="w-12 h-12 bg-white/[0.04] border border-white/10 rounded-2xl flex items-center justify-center mb-6 text-white"
-                        >
-                            <span class="material-symbols-outlined text-2xl"
-                                >info</span
-                            >
-                        </div>
-                        <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white tracking-tight">
-                            About Privé Extension
-                        </h2>
-                        <p
-                            class="text-white/60 leading-relaxed text-base mb-8"
-                            v-html="
-                                formatPhrase(
-                                    'Privé is a local-first password vault designed to give you absolute control over your digital keys. By combining military-grade encryption with the convenience of a browser extension, we enable you to:'
-                                )
-                            "
-                        ></p>
-                        <ul class="space-y-3.5">
-                            <li class="flex items-center gap-3 text-white/80 text-sm">
-                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
-                                <span>Encrypted local-only storage</span>
-                            </li>
-                            <li class="flex items-center gap-3 text-white/80 text-sm">
-                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
-                                <span>Intelligent form auto-fill</span>
-                            </li>
-                            <li class="flex items-center gap-3 text-white/80 text-sm">
-                                <span class="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-white"><span class="material-symbols-outlined" style="font-size: 14px;">check</span></span>
-                                <span>Zero-knowledge link sharing</span>
-                            </li>
-                        </ul>
-                    </div>
+        <section class="grid gap-4 md:grid-cols-3">
+            <article v-for="f in features" :key="f.title" :class="['card', f.tone]">
+                <span class="icon !text-[36px]">{{ f.icon }}</span>
+                <h2 class="section-title mt-10 mb-2">{{ f.title }}</h2>
+                <p class="text-lg" v-html="formatPhrase(f.text)"></p>
+            </article>
+        </section>
 
-                    <!-- Google Data Card -->
-                    <div
-                        class="p-8 md:p-10 rounded-[36px] apple-glass-card text-left"
-                    >
-                        <div
-                            class="w-12 h-12 bg-white/[0.04] border border-white/10 rounded-2xl flex items-center justify-center mb-6 text-white"
-                        >
-                            <span class="material-symbols-outlined text-2xl"
-                                >cloud_sync</span
-                            >
-                        </div>
-                        <h2 class="text-2xl md:text-3xl font-bold mb-6 text-white tracking-tight">
-                            Google Data Transparency
-                        </h2>
-                        <div class="space-y-6">
-                            <div class="flex gap-4 items-start">
-                                <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center flex-shrink-0 text-white/70">
-                                    <span class="material-symbols-outlined text-lg">fingerprint</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white mb-1 text-base">
-                                        Identity Verification
-                                    </h4>
-                                    <p class="text-white/50 text-sm leading-relaxed">
-                                        We use Google OAuth solely to identify
-                                        your account and anchor your encrypted
-                                        vault.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 items-start">
-                                <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center flex-shrink-0 text-white/70">
-                                    <span class="material-symbols-outlined text-lg">shield_lock</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white mb-1 text-base">
-                                        Zero-Knowledge Sync
-                                    </h4>
-                                    <p
-                                        class="text-white/50 text-sm leading-relaxed"
-                                        v-html="
-                                            formatPhrase(
-                                                'Data is encrypted with your Master PIN locally. We never see your raw passwords.'
-                                            )
-                                        "
-                                    ></p>
-                                </div>
-                            </div>
-                            <div class="flex gap-4 items-start">
-                                <div class="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center flex-shrink-0 text-white/70">
-                                    <span class="material-symbols-outlined text-lg">no_accounts</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-white mb-1 text-base">
-                                        Privacy First
-                                    </h4>
-                                    <p class="text-white/50 text-sm leading-relaxed">
-                                        We do not access your files, emails, or
-                                        contacts. Your data is yours alone.
-                                    </p>
-                                </div>
-                            </div>
+        <section class="grid gap-4 lg:grid-cols-2">
+            <article class="card">
+                <h2 class="section-title big mb-5">About Privé Extension</h2>
+                <p
+                    class="mb-8 text-lg text-on-surface-variant"
+                    v-html="formatPhrase('Privé is a local-first password vault designed to give you absolute control over your digital keys. By combining military-grade encryption with the convenience of a browser extension, we enable you to:')"
+                ></p>
+                <ul class="space-y-4 text-lg font-semibold">
+                    <li v-for="item in about" :key="item" class="flex items-center gap-4">
+                        <span class="avatar !w-8 !h-8"><span class="icon !text-[19px]">check</span></span>{{ item }}
+                    </li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2 class="section-title big mb-7">Google Data Transparency</h2>
+                <div class="space-y-7">
+                    <div v-for="item in google" :key="item.title" class="flex gap-5">
+                        <span class="avatar"><span class="icon !text-[23px]">{{ item.icon }}</span></span>
+                        <div>
+                            <h3 class="text-xl font-bold">{{ item.title }}</h3>
+                            <p class="text-on-surface-variant" v-html="formatPhrase(item.text)"></p>
                         </div>
                     </div>
                 </div>
-            </section>
-        </div>
+            </article>
+        </section>
     </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { useHead } from "@unhead/vue";
-import BackgroundGridBeam from "../components/BackgroundGridBeam.vue";
+import PopupPreview from "../components/PopupPreview.vue";
 import { formatPhrase } from "../utils/formatPhrase.js";
 
 useHead({
@@ -214,115 +98,54 @@ const phrases = [
     "Password manager that stays true to security.",
     "Share a password link to your friends and family.",
 ];
+const phraseIndex = ref(0);
+let timer;
+onMounted(() => {
+    timer = setInterval(() => { phraseIndex.value = (phraseIndex.value + 1) % phrases.length; }, 4000);
+});
+onUnmounted(() => clearInterval(timer));
 
 const features = [
-    {
-        title: "Zero-Knowledge",
-        desc: "Encryption happens locally. We never see your password data.",
-        icon: "lock",
-    },
-    {
-        title: "Instant Links",
-        desc: "Share password access via secure, expiring links.",
-        icon: "link",
-    },
-    {
-        title: "Auto-Fill",
-        desc: "Seamless integration with your daily browsing.",
-        icon: "bolt",
-    },
+    { icon: "lock", title: "Zero-Knowledge", text: "Encryption happens locally. We never see your password data.", tone: "" },
+    { icon: "share", title: "Instant Links", text: "Share password access via secure, expiring links.", tone: "!bg-secondary-container text-on-secondary-container" },
+    { icon: "bolt", title: "Auto-Fill", text: "Seamless integration with your daily browsing.", tone: "!bg-tertiary-container text-on-tertiary-container" },
 ];
-
-const phraseIndex = ref(0);
-
-
-
-onMounted(() => {
-    setInterval(() => {
-        phraseIndex.value = (phraseIndex.value + 1) % phrases.length;
-    }, 4000);
-});
+const about = ["Encrypted local-only storage", "Intelligent form auto-fill", "Zero-knowledge link sharing"];
+const google = [
+    { icon: "fingerprint", title: "Identity Verification", text: "We use Google OAuth solely to identify your account and anchor your encrypted vault." },
+    { icon: "shield_lock", title: "Zero-Knowledge Sync", text: "Data is encrypted with your Master PIN locally. We never see your raw passwords." },
+    { icon: "no_accounts", title: "Privacy First", text: "We do not access your files, emails, or contacts. Your data is yours alone." },
+];
 </script>
 
-<style>
-/* Global Font */
-.font-titillium {
-    font-family: "Titillium Web", sans-serif;
+<style scoped>
+/* Black in both themes, so the headline is the strongest thing on the page. */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: clamp(32px, 5vw, 96px);
+    align-items: center;
+    height: clamp(560px, 76vh, 780px);
+    padding: 0 clamp(40px, 5vw, 88px);
+    overflow: hidden;
+    border-radius: 40px;
+    background: #111;
+    color: #fff;
 }
-
-/* Masked Word Container using Grid */
-.masked-word {
-    position: relative;
-    display: inline-block;
-    cursor: help;
-    vertical-align: baseline;
+.hero h1 { display: grid; align-items: end; min-height: 4.2em; margin-bottom: 40px; font-size: clamp(44px, 5.7vw, 92px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; }
+.hero .btn { height: 58px; padding: 0 34px; border-radius: 29px; background: #fff; color: #111; font-size: 18px; }
+.hero .btn:active { border-radius: 14px; }
+.hero-popup { align-self: end; height: min(88%, 500px); border-radius: 28px 28px 0 0; }
+.big { font-size: clamp(28px, 2.8vw, 42px); }
+.phrase-enter-active, .phrase-leave-active { transition: opacity .4s, transform .5s cubic-bezier(.16, 1, .3, 1), filter .4s; }
+.phrase-enter-from { opacity: 0; filter: blur(8px); transform: translateY(14px); }
+.phrase-leave-to { opacity: 0; filter: blur(8px); transform: translateY(-14px); }
+@media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; height: auto; padding: 0 24px; border-radius: 32px; }
+    .hero h1 { font-size: clamp(38px, 11vw, 64px); }
+    .hero-popup { height: 400px; }
 }
-
-.stars {
-    letter-spacing: 0.1em;
-}
-
-.masked-word .stars,
-.masked-word .real-word {
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    display: inline-block;
-}
-
-.masked-word .stars {
-    position: absolute;
-    left: 50%;
-    opacity: 0.4;
-    font-family: monospace;
-    filter: blur(0);
-    transform: translate(-50%, 0);
-    color: white;
-}
-
-.masked-word .real-word {
-    opacity: 0;
-    color: white;
-    font-family: inherit;
-    filter: blur(10px);
-    transform: translateY(15px);
-}
-
-.masked-word:hover .stars,
-.masked-word:focus .stars {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translate(-50%, -15px);
-}
-
-.masked-word:hover .real-word,
-.masked-word:focus .real-word {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-}
-
-/* Apple Fluid Fade Slide Transition */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
-}
-
-.fade-slide-enter-from {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(12px) scale(0.97);
-}
-
-.fade-slide-leave-to {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(-12px) scale(0.97);
-}
-
-/* Material Symbols */
-.material-symbols-outlined {
-    font-size: 16px;
-}
-.material-symbols-outlined-large {
-    font-size: 48px;
+@media (prefers-color-scheme: dark) {
+    .hero { background: #1e1e1e; }
 }
 </style>

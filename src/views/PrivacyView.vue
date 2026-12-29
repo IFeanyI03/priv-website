@@ -1,19 +1,17 @@
 <template>
-    <div class="max-w-3xl mx-auto px-6 py-25 md:py-40 text-left">
-        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-            Privacy Policy
-        </h1>
-        <p class="text-white/40 mb-12 text-lg">Effective Date: December 2026</p>
+    <div>
+        <div class="page">
+        <PageHeader title="Privacy policy">Effective Date: December 2026</PageHeader>
 
         <div class="space-y-12">
             <section>
                 <h2
-                    class="text-2xl font-bold text-white mb-4 flex items-center gap-2"
+                    class="text-2xl font-bold tracking-tight text-on-surface mb-4 flex items-center gap-2"
                 >
-                    <span class="text-white/10 text-3xl">1.</span> Data
+                    <span class="text-on-surface-variant text-3xl">1.</span> Data
                     Collection & Use
                 </h2>
-                <p class="text-white/40 leading-relaxed text-lg">
+                <p class="text-on-surface-variant leading-relaxed">
                     Privé collects the minimum data necessary to provide its
                     core functionality. We store your encrypted passwords and
                     vault data. This data is synced to our secure backend but is
@@ -25,12 +23,12 @@
 
             <section>
                 <h2
-                    class="text-2xl font-bold text-white mb-4 flex items-center gap-2"
+                    class="text-2xl font-bold tracking-tight text-on-surface mb-4 flex items-center gap-2"
                 >
-                    <span class="text-white/10 text-3xl">2.</span> Data Sharing
+                    <span class="text-on-surface-variant text-3xl">2.</span> Data Sharing
                     & Third Parties
                 </h2>
-                <p class="text-white/40 leading-relaxed text-lg">
+                <p class="text-on-surface-variant leading-relaxed">
                     <strong>No Sale of Data:</strong> We do not sell, rent, or
                     trade your personal data to any third parties.<br /><br />
                     <strong>Third-Party Services:</strong> We share account data only
@@ -67,12 +65,12 @@
 
             <section>
                 <h2
-                    class="text-2xl font-bold text-white mb-6 flex items-center gap-2"
+                    class="text-2xl font-bold tracking-tight text-on-surface mb-6 flex items-center gap-2"
                 >
-                    <span class="text-white/10 text-3xl">3.</span> Chrome
+                    <span class="text-on-surface-variant text-3xl">3.</span> Chrome
                     Permissions & Browser Alerts
                 </h2>
-                <p class="text-white/40 leading-relaxed text-lg mb-6">
+                <p class="text-on-surface-variant leading-relaxed mb-6">
                     To provide seamless password management and zero-knowledge encryption, 
                     Privé requires specific Chrome permissions. When installing or updating 
                     the extension from the Chrome Web Store, Chrome displays an installation 
@@ -82,15 +80,15 @@
 
                 <!-- Chrome Alert Notice Box -->
                 <div
-                    class="p-6 rounded-[32px] border border-white/10 bg-white/[0.03] backdrop-blur-xl mb-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                    class="p-6 rounded-[24px] bg-surface mb-8"
                 >
                     <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-white/80 mt-0.5">info</span>
+                        <span class="icon text-on-surface-variant mt-0.5">info</span>
                         <div>
-                            <h3 class="text-white font-semibold text-lg mb-1">
+                            <h3 class="text-on-surface font-semibold text-lg mb-1">
                                 Understanding Chrome's Permission Alerts
                             </h3>
-                            <p class="text-white/60 text-sm leading-relaxed">
+                            <p class="text-on-surface-variant text-base leading-relaxed">
                                 Standard browser alerts can sometimes sound broader than they actually are. 
                                 Below is a transparent breakdown of the exact permissions Privé requests, 
                                 the corresponding browser alerts triggered, and why each is strictly required.
@@ -102,40 +100,40 @@
                 <div class="space-y-6">
                     <!-- Privacy Permission Card -->
                     <div
-                        class="apple-glass-card p-7 rounded-[32px]"
+                        class="bg-surface-container p-7 rounded-[24px]"
                     >
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h3 class="text-white font-bold text-xl tracking-tight">
+                            <h3 class="text-on-surface font-semibold text-lg">
                                 Privacy (chrome.privacy)
                             </h3>
-                            <span class="px-3 py-0.5 text-xs font-medium rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                                Chrome Alert: "Change your privacy-related settings"
+                            <span class="px-3 py-0.5 text-xs font-medium rounded-full bg-tertiary-container text-on-tertiary-container">
+                                Chrome Alert:"Change your privacy-related settings"
                             </span>
                         </div>
-                        <p class="text-white/60 leading-relaxed text-sm">
-                            <strong class="text-white/90">Why Chrome displays this alert:</strong> 
+                        <p class="text-on-surface-variant leading-relaxed text-base">
+                            <strong class="text-on-surface-variant">Why Chrome displays this alert:</strong> 
                             Chrome prompts this warning whenever an extension interacts with browser privacy settings.
                             <br /><br />
-                            <strong class="text-white/90">How Privé uses it:</strong> 
+                            <strong class="text-on-surface-variant">How Privé uses it:</strong> 
                             Privé accesses this permission strictly to toggle <code>chrome.privacy.services.passwordSavingEnabled</code> 
-                            to disabled. This turns off Chrome's default, unencrypted "Save password?" prompt, preventing 
-                            conflicting duplicate dialogs and ensuring your credentials stay encrypted inside Privé rather than being stored in plaintext browser autofill. Privé <strong class="text-white/90">never</strong> modifies your search engine, tracking protection, browsing history, or any other browser privacy settings.
+                            to disabled. This turns off Chrome's default, unencrypted"Save password?" prompt, preventing 
+                            conflicting duplicate dialogs and ensuring your credentials stay encrypted inside Privé rather than being stored in plaintext browser autofill. Privé <strong class="text-on-surface-variant">never</strong> modifies your search engine, tracking protection, browsing history, or any other browser privacy settings.
                         </p>
                     </div>
 
                     <!-- Alarms Permission Card -->
                     <div
-                        class="apple-glass-card p-7 rounded-[32px]"
+                        class="bg-surface-container p-7 rounded-[24px]"
                     >
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h3 class="text-white font-bold text-xl tracking-tight">
+                            <h3 class="text-on-surface font-semibold text-lg">
                                 Alarms (chrome.alarms)
                             </h3>
-                            <span class="px-3 py-0.5 text-xs font-medium rounded-full bg-white/10 text-white/90 border border-white/20">
+                            <span class="px-3 py-0.5 text-xs font-medium rounded-full bg-secondary-container text-on-secondary-container">
                                 Security Timer
                             </span>
                         </div>
-                        <p class="text-white/60 leading-relaxed text-sm">
+                        <p class="text-on-surface-variant leading-relaxed text-base">
                             Privé uses background alarms exclusively to manage the vault auto-lock timer (<code>VAULT_LOCK_TIMER</code>). 
                             If your device remains inactive for 15 minutes, this timer automatically re-locks your vault and clears decrypted keys from memory, safeguarding your data if you step away from your computer.
                         </p>
@@ -143,12 +141,12 @@
 
                     <!-- Identity Card -->
                     <div
-                        class="apple-glass-card p-7 rounded-[32px]"
+                        class="bg-surface-container p-7 rounded-[24px]"
                     >
-                        <h3 class="text-white font-bold text-xl mb-2 tracking-tight">
+                        <h3 class="text-on-surface font-semibold text-lg mb-2">
                             Identity (chrome.identity)
                         </h3>
-                        <p class="text-white/60 leading-relaxed text-sm">
+                        <p class="text-on-surface-variant leading-relaxed text-base">
                             Used to authenticate you securely via Google OAuth. We
                             process your Google Email Address and Unique User ID
                             strictly to establish your account and sync your encrypted vault.
@@ -157,12 +155,12 @@
 
                     <!-- Storage Card -->
                     <div
-                        class="apple-glass-card p-7 rounded-[32px]"
+                        class="bg-surface-container p-7 rounded-[24px]"
                     >
-                        <h3 class="text-white font-bold text-xl mb-2 tracking-tight">
+                        <h3 class="text-on-surface font-semibold text-lg mb-2">
                             Storage (chrome.storage.local)
                         </h3>
-                        <p class="text-white/60 leading-relaxed text-sm">
+                        <p class="text-on-surface-variant leading-relaxed text-base">
                             We use Chrome's <code>storage.local</code> API to
                             cache your encrypted vault ciphertext and preferences for
                             offline access and rapid autofill. This ciphertext remains
@@ -172,17 +170,17 @@
 
                     <!-- Host Permissions & Content Scripts -->
                     <div
-                        class="apple-glass-card p-7 rounded-[32px]"
+                        class="bg-surface-container p-7 rounded-[24px]"
                     >
                         <div class="flex flex-wrap items-center gap-3 mb-3">
-                            <h3 class="text-white font-bold text-xl tracking-tight">
+                            <h3 class="text-on-surface font-semibold text-lg">
                                 Host Permissions & Content Scripts
                             </h3>
-                            <span class="px-3 py-0.5 text-xs font-medium rounded-full bg-white/10 text-white/90 border border-white/20">
-                                Chrome Alert: "Read and change all your data on the websites you visit"
+                            <span class="px-3 py-0.5 text-xs font-medium rounded-full bg-secondary-container text-on-secondary-container">
+                                Chrome Alert:"Read and change all your data on the websites you visit"
                             </span>
                         </div>
-                        <p class="text-white/60 leading-relaxed text-sm">
+                        <p class="text-on-surface-variant leading-relaxed text-base">
                             Enables Privé to inject the secure floating autofill icon next to login fields on web pages. 
                             This is strictly limited to detecting username/password fields and filling saved credentials when you prompt it to do so. Privé never monitors, logs, or tracks your general browsing activity, keystrokes, or page content.
                         </p>
@@ -190,12 +188,12 @@
 
                     <!-- ActiveTab Card -->
                     <div
-                        class="apple-glass-card p-7 rounded-[32px]"
+                        class="bg-surface-container p-7 rounded-[24px]"
                     >
-                        <h3 class="text-white font-bold text-xl mb-2 tracking-tight">
+                        <h3 class="text-on-surface font-semibold text-lg mb-2">
                             ActiveTab
                         </h3>
-                        <p class="text-white/60 leading-relaxed text-sm">
+                        <p class="text-on-surface-variant leading-relaxed text-base">
                             Grants temporary access to the currently active tab
                             only when you explicitly click or interact with the Privé extension. 
                             This allows us to detect login fields on demand without requiring persistent background observation.
@@ -204,27 +202,29 @@
                 </div>
             </section>
 
-            <section class="pt-8 border-t border-zinc-900">
+            <section class="pt-8 border-t border-outline-variant">
                 <h2
-                    class="text-2xl font-bold text-white mb-4 flex items-center gap-2"
+                    class="text-2xl font-bold tracking-tight text-on-surface mb-4 flex items-center gap-2"
                 >
-                    <span class="text-white/10 text-3xl">4.</span> Contact
+                    <span class="text-on-surface-variant text-3xl">4.</span> Contact
                 </h2>
-                <p class="text-white/40 leading-relaxed text-lg">
+                <p class="text-on-surface-variant leading-relaxed">
                     If you have any questions or concerns regarding our privacy practices or Chrome permissions,
                     please reach out to us at: <br />
                     <a
                         href="mailto:ifeanyiaghasili@gmail.com"
-                        class="text-white hover:text-white/10 transition-colors mt-2 inline-block font-medium"
+                        class="text-on-surface hover:text-on-surface-variant transition-colors mt-2 inline-block font-medium"
                         >ifeanyiaghasili@gmail.com</a
                     >
                 </p>
             </section>
         </div>
+        </div>
     </div>
 </template>
 
 <script setup>
+import PageHeader from "../components/PageHeader.vue";
 import { useHead } from "@unhead/vue";
 
 useHead({

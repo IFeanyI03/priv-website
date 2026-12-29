@@ -1,48 +1,41 @@
 <template>
-    <div v-if="isOpen" class="fixed inset-0 flex items-center justify-center z-[100] bg-black/60 backdrop-blur-md" @click.self="close">
-        <div class="bg-[#141416]/90 backdrop-blur-2xl border border-white/10 p-6 rounded-[24px] w-[88%] max-w-[320px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.12)] animate-modal-pop relative text-left">
-            <h3 class="font-bold text-base mb-1.5 text-white tracking-tight">{{ title }}</h3>
-            <p class="text-[13px] mb-5 text-white/60 leading-relaxed">{{ message }}</p>
+    <div v-if="isOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/45" @click.self="close" @keydown.esc="close">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+            <h2 id="pin-title" class="section-title">{{ title }}</h2>
+            <p :class="['mt-2 text-base', error ? 'text-error font-semibold' : 'text-on-surface-variant']" role="status">{{ error || message }}</p>
 
-            <div class="flex justify-center gap-2.5 mb-6">
-                <div v-for="(digit, index) in pinLength" :key="index" class="relative w-[25%] aspect-square">
-                    <input 
-                        type="text" 
-                        maxlength="1" 
-                        inputmode="numeric"
-                        autocomplete="off"
-                        ref="pinInputs"
-                        v-model="pinValues[index]"
-                        @input="handleInput($event, index)"
-                        @keydown="handleKeydown($event, index)"
-                        :class="[
-                            'absolute inset-0 w-full h-full text-transparent text-center rounded-[16px] border border-white/15 bg-white/[0.04] transition-all outline-none caret-transparent focus:border-white/60 focus:bg-white/[0.08] focus:shadow-[0_0_8px_rgba(255,255,255,0.2)]',
-                            { '!border-[#ef4444] animate-shake focus:!shadow-none': isError },
-                            { '!border-white focus:!shadow-none': isSuccess }
-                        ]"
-                    />
-                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none text-white text-[32px] leading-none flex items-center justify-center pb-1">
-                        {{ pinValues[index] ? '⁕' : '' }}
-                    </div>
-                </div>
+            <div :class="['pins', { wrong: isError }]">
+                <input
+                    v-for="(digit, index) in pinLength"
+                    :key="index"
+                    ref="pinInputs"
+                    v-model="pinValues[index]"
+                    class="pin"
+                    type="password"
+                    maxlength="1"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    :aria-label="`PIN digit ${digit} of 4`"
+                    :data-filled="!!pinValues[index]"
+                    :style="{ clipPath: pinShapes[index] }"
+                    @input="handleInput($event, index)"
+                    @keydown="handleKeydown($event, index)"
+                />
             </div>
 
-            <div class="flex">
-                <button @click="close" class="apple-button w-full py-2.5 px-4 rounded-[16px] text-[13px] font-semibold transition-all bg-white/[0.04] text-white/80 border border-white/10 hover:bg-white/[0.08] hover:text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                    Cancel
-                </button>
-            </div>
+            <button class="btn text-primary" @click="close">Cancel</button>
         </div>
     </div>
 </template>
 
 <script setup>
-import { ref, watch, nextTick } from 'vue';
+import { computed, ref, watch, nextTick } from 'vue';
+import { circle, randomShape } from '../utils/shapes.js';
 
 const props = defineProps({
     isOpen: Boolean,
-    title: { type: String, default: 'Vault PIN Required' },
-    message: { type: String, default: 'Enter your Vault PIN to continue:' }
+    title: { type: String, default: 'Confirm it’s you' },
+    message: { type: String, default: 'Enter your Master PIN to continue.' }
 });
 
 const emit = defineEmits(['update:isOpen', 'confirm']);
@@ -50,34 +43,35 @@ const emit = defineEmits(['update:isOpen', 'confirm']);
 const pinLength = 4;
 const pinValues = ref(Array(pinLength).fill(''));
 const pinInputs = ref([]);
+const picked = ref(Array(pinLength).fill(''));
+// Each digit is a circle until typed, then a random shape.
+const pinShapes = computed(() => pinValues.value.map((value, i) => (value && picked.value[i]) || circle));
 
+const error = ref('');
 const isError = ref(false);
-const isSuccess = ref(false);
 
 const resetPin = () => {
     pinValues.value = Array(pinLength).fill('');
     isError.value = false;
-    isSuccess.value = false;
-    nextTick(() => {
-        if (pinInputs.value[0]) pinInputs.value[0].focus();
-    });
+    nextTick(() => pinInputs.value[0]?.focus());
 };
 
 watch(() => props.isOpen, (newVal) => {
-    if (newVal) {
-        resetPin();
-    }
+    if (!newVal) return;
+    error.value = '';
+    resetPin();
 });
 
 const handleInput = (e, index) => {
-    isError.value = false;
+    error.value = '';
     const value = e.target.value;
-    
+
     // Only allow numbers
     if (!/^\d*$/.test(value)) {
         pinValues.value[index] = '';
         return;
     }
+    if (value) picked.value[index] = randomShape(picked.value.filter((_, i) => i !== index && pinValues.value[i]));
 
     if (value && index < pinLength - 1) {
         pinInputs.value[index + 1].focus();
@@ -89,6 +83,8 @@ const handleInput = (e, index) => {
 
 const handleKeydown = (e, index) => {
     if (e.key === 'Backspace' && !pinValues.value[index] && index > 0) {
+        e.preventDefault();
+        pinValues.value[index - 1] = '';
         pinInputs.value[index - 1].focus();
     } else if (e.key === 'Enter') {
         confirm();
@@ -100,38 +96,48 @@ const close = () => {
 };
 
 const confirm = () => {
-    const pin = pinValues.value.join('');
-    emit('confirm', pin);
+    emit('confirm', pinValues.value.join(''));
 };
 
 defineExpose({
-    showError: () => {
+    showError: (text = 'Incorrect PIN. Try again.') => {
+        error.value = text;
         isError.value = true;
-        setTimeout(() => {
-            resetPin();
-        }, 500);
+        setTimeout(resetPin, 700);
     },
-    showSuccess: () => {
-        isSuccess.value = true;
-    }
+    showSuccess: () => {}
 });
 </script>
 
 <style scoped>
-@keyframes modalPop {
-    0% { opacity: 0; transform: scale(0.96) translateY(6px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
+.dialog {
+    width: 100%;
+    max-width: 400px;
+    padding: 34px 30px 20px;
+    border-radius: 28px;
+    background: var(--surface-container-high);
+    text-align: center;
+    animation: pop .28s cubic-bezier(.3, 1.3, .4, 1);
 }
-.animate-modal-pop {
-    animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+.pins { display: flex; justify-content: center; gap: 12px; margin: 20px 0 12px; }
+.pin {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    scale: .6;
+    outline: 0;
+    border-radius: 50%;
+    background: var(--surface-container-highest);
+    box-shadow: inset 0 0 0 2.5px var(--outline);
+    color: transparent;
+    caret-color: transparent;
+    cursor: pointer;
+    transition: clip-path var(--spring), scale var(--spring), background .2s;
 }
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
-}
-.animate-shake {
-    animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
+.pin:focus { box-shadow: inset 0 0 0 4px var(--primary); }
+.pin[data-filled="true"] { scale: 1; border-radius: 0; background: var(--primary); box-shadow: none; }
+.wrong { animation: shake .4s; }
+.wrong .pin { background: var(--error); }
+@keyframes pop { from { scale: .88; opacity: 0; } }
+@keyframes shake { 20%, 60% { translate: -7px; } 40%, 80% { translate: 7px; } }
 </style>

@@ -1,790 +1,38 @@
 <template>
-    <div
-        class="max-w-4xl mx-auto px-6 py-25 md:py-40 text-left font-titillium text-white"
-    >
-        <h1 class="display-title text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
-            Comprehensive Usage Guide
-        </h1>
-        <p class="text-white/50 mb-14 text-lg">
-            A detailed, step-by-step walkthrough of the Privé ecosystem, from
-            initial setup to secure credential sharing.
-        </p>
+    <div class="page">
+        <PageHeader title="How to use Privé">From setup to sharing, one step at a time.</PageHeader>
 
-        <div class="space-y-12">
-            <section
-                id="step-1"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(1)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    01
-                </div>
-
-                <div
-                    @click="toggleStep(1)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Pin the Extension for Visibility
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(1) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div
-                    v-show="activeSteps.includes(1)"
-                    class="pt-4 pb-8 origin-top transition-all"
-                >
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        To ensure Privé is always accessible, click the
-                        <b>Extensions icon</b> (resembling a puzzle piece) in
-                        the top-right corner of your browser toolbar. Locate
-                        <b>Privé</b> in the dropdown list and click the
-                        <b>Pin icon</b> to fix it permanently next to your
-                        address bar for one-click access.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-01a.png"
-                            alt="Pin the Extension"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-01b.png"
-                            alt="Pin the Extension"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
+        <ol>
+            <li v-for="(step, i) in steps" :id="`step-${i + 1}`" :key="step.title" class="step">
+                <h2>
+                    <button :aria-expanded="open.has(i + 1)" :aria-controls="`step-${i + 1}-body`" @click="toggle(i + 1)">
+                        <span class="number">{{ i + 1 }}</span>
+                        <span class="flex-1">{{ step.title }}</span>
+                        <span class="icon arrow">expand_more</span>
+                    </button>
+                </h2>
+                <div v-if="open.has(i + 1)" :id="`step-${i + 1}-body`" class="body">
+                    <p v-for="text in step.text" :key="text" v-html="text"></p>
+                    <p v-if="step.tip" class="tip"><span class="icon">info</span><span v-html="step.tip"></span></p>
+                    <div class="shots">
+                        <figure v-for="shot in step.shots" :key="shot.name" :class="{ wide: shot.wide }">
+                            <picture>
+                                <source :srcset="`/guide/${shot.name}-dark.webp`" media="(prefers-color-scheme: dark)" />
+                                <img :src="`/guide/${shot.name}-light.webp`" :alt="shot.alt" :width="shot.wide ? 960 : 360" :height="shot.wide ? 540 : 600" />
+                            </picture>
+                            <figcaption>{{ shot.caption }}</figcaption>
+                        </figure>
                     </div>
                 </div>
-            </section>
-
-            <section
-                id="step-2"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(2)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    02
-                </div>
-
-                <div
-                    @click="toggleStep(2)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Launch the Interface
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(2) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(2)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Click the <b>Privé logo</b> in your pinned extension
-                        tray. This will open the primary popup window where you
-                        can manage your vault, view shared links, and adjust
-                        security settings.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-02.png"
-                            alt="Launch the Interface"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-3"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(3)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    03
-                </div>
-
-                <div
-                    @click="toggleStep(3)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Authenticate via Google OAuth
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(3) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(3)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Privé uses the <b>Chrome Identity API</b> to securely
-                        verify your identity. Sign in with your Google account
-                        to sync your specific, encrypted vault data across your
-                        devices via our secure backend.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-03a.png"
-                            alt="Authenticate via Google OAuth"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-
-                    <br />
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Select your Google account from the list of available
-                        accounts. If you are not already signed in to Chrome,
-                        you will be prompted to enter your Google credentials.
-                        This process is handled entirely by Google's secure
-                        authentication system, ensuring that your login
-                        information is never exposed to our servers or stored
-                        locally on your device.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-03b.png"
-                            alt="Authenticate via Google OAuth"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-4"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(4)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    04
-                </div>
-
-                <div
-                    @click="toggleStep(4)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Decrypt with your Master PIN
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(4) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(4)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Because we follow a <b>Zero-Knowledge</b> architecture,
-                        your passwords are encrypted on your device. Enter your
-                        unique <b>Master PIN</b> to unlock the vault; without
-                        this PIN, your data remains an unreadable string of
-                        characters that even our servers cannot access.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-04.png"
-                            alt="Decrypt with your Master PIN"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-5"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(5)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    05
-                </div>
-
-                <div
-                    @click="toggleStep(5)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Explore the "My Vault" List
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(5) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(5)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Once unlocked, ensure you are on the
-                        <b>Passwords</b> tab. You will see a list of your stored
-                        accounts (e.g., mega.nz, crunchyroll.com) along with
-                        their associated usernames or emails.
-                    </p>
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        For new Users: If this is your first time using Privé,
-                        your vault will be empty. You can add credentials by
-                        using
-                        <a
-                            href="#step-11"
-                            @click.prevent="goToStep(11)"
-                            class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors"
-                            >step 11</a
-                        >.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-05a.png"
-                            alt="Explore the My Vault List"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                    <br />
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        For existing Users: If you have previously used Privé,
-                        your vault will already contain your saved credentials.
-                        You can click on any entry to view details, trigger
-                        auto-fill, or share the credential using the options
-                        menu.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-05b.png"
-                            alt="Explore the My Vault List"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-6"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(6)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    06
-                </div>
-
-                <div
-                    @click="toggleStep(6)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Trigger Smart Auto-Fill
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(6) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(6)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Navigate to the login page of any site in your vault.
-                        Open the extension and click directly on the desired
-                        credential card; Privé will use the
-                        <b>ActiveTab</b> permission to detect the input fields
-                        on the current page and automatically populate your
-                        username and password.
-                    </p>
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Before using auto-fill
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-06a.png"
-                            alt="Trigger Smart Auto-Fill"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                    <br />
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        After clicking the credential, you should see the
-                        username and password fields on the webpage
-                        automatically filled in with your stored information,
-                        allowing for a seamless login experience without ever
-                        exposing your raw password text.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-06b.png"
-                            alt="Trigger Smart Auto-Fill"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-7"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(7)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    07
-                </div>
-
-                <div
-                    @click="toggleStep(7)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Access the Options Menu
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(7) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(7)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        On the right side of each credential entry, locate the
-                        <b>vertical three-dot (ellipsis) icon</b>. Clicking this
-                        opens a contextual menu containing advanced actions like
-                        sharing, editing, or deleting the entry.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-07.png"
-                            alt="Access the Options Menu"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-8"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(8)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    08
-                </div>
-
-                <div
-                    @click="toggleStep(8)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Select the "Share" Action
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(8) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(8)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        From the options menu, select <b>Share</b>. This
-                        initiates the process of creating a secure link that
-                        allows a recipient to access the credential without ever
-                        seeing the raw password text.
-                    </p>
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        After clicking "Share", the extension will display a
-                        loading state as it communicates with our backend to
-                        generate a unique, expiring URL for that specific
-                        credential. This link can then be shared with trusted
-                        contacts, allowing them to view the credential details
-                        securely without exposing the underlying password.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-08a.png"
-                            alt="Select the Share Action"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-9"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(9)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    09
-                </div>
-
-                <div
-                    @click="toggleStep(9)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Link Copied to Clipboard
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(9) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(9)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Once generation is complete, the link is
-                        <b>automatically saved to your clipboard</b>. You can
-                        immediately paste this link into a message, email, or
-                        chat to share it with your trusted contacts.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-08b.png"
-                            alt="Link Copied to Clipboard"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section
-                id="step-10"
-                class="relative pl-12 border-l border-white/10"
-            >
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(10)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    10
-                </div>
-
-                <div
-                    @click="toggleStep(10)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        Manage Links and Lock Vault
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(10) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(10)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        Switch to the <b>Shared Links</b> tab to view and revoke
-                        any active links you have created. Use the delete icon
-                        to revoke access for specific links at any time. When
-                        your session is finished, use the <b>Lock Vault</b> or
-                        <b>Log Out</b> buttons at the bottom of the popup to
-                        re-secure your local data.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-10.png"
-                            alt="Manage Links and Lock Vault"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-
-            <section id="step-11" class="relative pl-12">
-                <div
-                    :class="[
-                        'absolute -left-4 top-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-colors duration-300',
-                        activeSteps.includes(11)
-                            ? 'bg-white text-[#050505]'
-                            : 'bg-zinc-800 text-white',
-                    ]"
-                >
-                    11
-                </div>
-
-                <div
-                    @click="toggleStep(11)"
-                    class="cursor-pointer flex items-center justify-between mb-2 group select-none"
-                >
-                    <h2
-                        class="text-2xl font-bold group-hover:text-zinc-300 transition-colors"
-                    >
-                        How to Add Credentials
-                    </h2>
-                    <svg
-                        class="w-6 h-6 text-white/50 transform transition-transform duration-300"
-                        :class="{ 'rotate-180': activeSteps.includes(11) }"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        ></path>
-                    </svg>
-                </div>
-
-                <div v-show="activeSteps.includes(11)" class="pt-4 pb-8">
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        To add credentials to your vault navigate to the login
-                        page of the site you want to add (e.g. crunchyroll.com).
-                        Make sure your vault is unlocked, fill in your
-                        credentials (username and password), then click the
-                        Privé icon
-                        <img
-                            src="/prive.svg"
-                            alt="Prive Icon"
-                            class="inline-block w-4 h-4 mx-1"
-                        />
-                        next to the password field. This will automatically add
-                        the credentials to your vault.
-                    </p>
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-11a.png"
-                            alt="How to Add Credentials"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-
-                    <br />
-                    <p class="text-zinc-400 leading-relaxed mb-6">
-                        After clicking the Privé icon, you should see a
-                        confirmation message that the credentials have been
-                        saved to your vault. You can then open the Privé
-                        extension to the "Passwords" tab to view and manage your
-                        newly added credentials.
-                    </p>
-
-                    <div
-                        class="mt-6 rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/50"
-                    >
-                        <img
-                            src="/guide/step-11b.png"
-                            alt="How to Add Credentials"
-                            class="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
-                        />
-                    </div>
-                </div>
-            </section>
-        </div>
+            </li>
+        </ol>
     </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { reactive } from "vue";
 import { useHead } from "@unhead/vue";
+import PageHeader from "../components/PageHeader.vue";
 
 useHead({
     title: "Usage Guide",
@@ -796,35 +44,128 @@ useHead({
     ],
 });
 
-// Store active steps in an array so multiple can be open at once
-const activeSteps = ref([1]);
+const steps = [
+    {
+        title: "Pin Privé to your toolbar",
+        text: ["Click the <b>puzzle piece</b> at the top right of Chrome, find <b>Privé</b> in the list, then click the <b>pin</b> beside it. The Privé icon now stays next to your address bar."],
+        shots: [{ name: "pin", wide: true, alt: "Chrome’s extensions list with the pin beside Privé", caption: "Click the pin beside Privé" }],
+    },
+    {
+        title: "Sign in with Google",
+        text: ["Click the Privé icon, then <b>Sign in with Google</b> and choose your account. Privé uses it to know whose vault to open and to sync your encrypted logins."],
+        shots: [{ name: "sign-in", alt: "Privé’s welcome screen with a Sign in with Google button", caption: "Sign in to start" }],
+    },
+    {
+        title: "Create your Master PIN",
+        text: ["Choose four digits. Each one turns a circle into a random shape, so nobody can read your PIN from the screen. Then click <b>Create vault</b>."],
+        tip: "Keep this PIN safe. Privé can’t reset it. If you forget it, you lose your saved logins.",
+        shots: [{ name: "create-pin", alt: "The Create your PIN screen with two digits entered", caption: "Each digit becomes a shape" }],
+    },
+    {
+        title: "Turn on fingerprint or face unlock",
+        text: [
+            "Click the <b>gear icon</b> to open Settings, then switch on <b>Biometric unlock</b>. Enter your Master PIN, then follow the prompts on your device. You may be asked to confirm twice.",
+            "Your passkeys are listed under the switch. Each is named after the device it was made on. You can add another, remove one, or switch biometric unlock off.",
+        ],
+        tip: "This needs a device or security key that supports it. Your Master PIN always works too.",
+        shots: [
+            { name: "biometrics-pin", alt: "The Set up biometrics pop-up asking for the Master PIN", caption: "Confirm with your PIN" },
+            { name: "biometrics-on", alt: "Settings with Biometric unlock on and one passkey listed", caption: "Biometric unlock is on" },
+        ],
+    },
+    {
+        title: "Unlock your vault",
+        text: ["Click the Privé icon. Use your fingerprint, face or screen lock when your device asks, or type your Master PIN. If you cancel, click <b>Unlock with passkey</b> to try again."],
+        tip: "Three wrong PINs mean a 5-minute wait, and each wrong PIN after that means a longer one. If you know your PIN, click <b>Ask for help</b> to try again sooner.",
+        shots: [
+            { name: "unlock", alt: "The lock screen with an Unlock with passkey button", caption: "Use a passkey or your PIN" },
+            { name: "vault", alt: "The Passwords page listing saved logins", caption: "Your vault, unlocked" },
+        ],
+    },
+    {
+        title: "Save a login",
+        text: ["Go to a site’s login page with your vault unlocked and type your username and password. A <b>Save</b> button appears inside the password box. Click it. Privé encrypts the login and adds it to your vault."],
+        shots: [
+            { name: "save", wide: true, alt: "A login form with Privé’s Save button inside the password box", caption: "Click Save in the password box" },
+            { name: "saved", wide: true, alt: "A Login saved message at the bottom of the page", caption: "Privé confirms it’s saved" },
+        ],
+    },
+    {
+        title: "Fill in a login",
+        text: [
+            "On a site you’ve saved, click the <b>Privé button</b> inside the password box. If you have more than one account there, pick one from the list. Privé fills in the form and signs you in.",
+            "You can also open Privé and click a login while you’re on its site.",
+        ],
+        tip: "Privé won’t fill in forms for changing a password, so your current one stays safe.",
+        shots: [{ name: "fill", wide: true, alt: "A card with two saved accounts to choose from", caption: "Pick an account" }],
+    },
+    {
+        title: "Find, edit or delete a login",
+        text: ["Click the <b>search button</b> at the top and type a site or username. Use the <b>three dots</b> beside a login to share, edit or delete it. Deleting and showing a password both ask for your PIN or passkey."],
+        shots: [
+            { name: "search", alt: "Search open with matching logins", caption: "Search your logins" },
+            { name: "menu", alt: "The Share, Edit and Delete menu beside a login", caption: "Share, edit or delete" },
+            { name: "edit", alt: "The Edit login page", caption: "Change the details" },
+        ],
+    },
+    {
+        title: "Share a login",
+        text: ["Click the three dots beside a login, then <b>Share</b>. Privé copies a private link for you to send. Your Master PIN is never part of it."],
+        tip: "The link works for 10 minutes. After that, share the login again to get a new one.",
+        shots: [{ name: "share", alt: "The Link copied to clipboard message in Privé", caption: "The link is ready to paste" }],
+    },
+    {
+        title: "Open a link someone sent you",
+        text: ["Open the link in a browser with Privé installed and unlocked, then click <b>Save to vault</b>. The login appears in your vault under <b>Shared with me</b>."],
+        shots: [{ name: "receive", wide: true, alt: "The Save this login? question on the share page", caption: "Click Save to vault" }],
+    },
+    {
+        title: "See who has access",
+        text: ["Open <b>Shared</b> to see every link you’ve made and how many people have used it. Click a link to see their names and remove someone. Use the <b>bin icon</b> to revoke the link for everyone."],
+        shots: [
+            { name: "shared", alt: "The Shared page with one link that one person can use", caption: "Your shared links" },
+            { name: "manage", wide: true, alt: "The Manage access page listing one person", caption: "Remove people one at a time" },
+        ],
+    },
+    {
+        title: "Lock Privé and change your settings",
+        text: [
+            "Click the <b>lock icon</b> in the top bar to lock your vault straight away. Click the <b>gear icon</b> for Settings, where you can choose how soon it locks by itself, pick a light or dark theme, or log out.",
+            "To remove your account for good, read <a href=\"/delete-account\">Delete your account</a> first.",
+        ],
+        shots: [
+            { name: "settings", alt: "The Settings page", caption: "Everything in one place" },
+            { name: "auto-lock", alt: "The Lock after choices, from 1 to 60 minutes", caption: "Choose when it locks" },
+        ],
+    },
+];
 
-const toggleStep = (step) => {
-    // Check if the clicked step is already in the array
-    const index = activeSteps.value.indexOf(step);
-
-    if (index > -1) {
-        // If it's already open, remove it to close it
-        activeSteps.value.splice(index, 1);
-    } else {
-        // If it's closed, push it to open it (without closing others)
-        activeSteps.value.push(step);
-    }
-};
-
-// Function to handle clicking on the "Step 11" link
-const goToStep = (step) => {
-    // Make sure the target step is open
-    if (!activeSteps.value.includes(step)) {
-        activeSteps.value.push(step);
-    }
-
-    // Give Vue a moment to render the expanded section before scrolling
-    setTimeout(() => {
-        const el = document.getElementById(`step-${step}`);
-        if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    }, 50);
-};
+// Several steps can be open at once.
+const open = reactive(new Set([1]));
+const toggle = (n) => { if (!open.delete(n)) open.add(n); };
 </script>
+
+<style scoped>
+.step { position: relative; padding: 0 0 12px 60px; scroll-margin-top: 110px; }
+.step:not(:last-child)::before { content: ""; position: absolute; top: 48px; bottom: 0; left: 21px; width: 2px; background: var(--outline-variant); }
+h2 button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 44px; border-radius: 12px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; text-align: left; cursor: pointer; }
+.number { position: absolute; left: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 17px; letter-spacing: 0; transition: background .2s, color .2s; }
+[aria-expanded="true"] .number { background: var(--primary); color: var(--on-primary); }
+.arrow { font-size: 28px; color: var(--on-surface-variant); transition: rotate var(--spring); }
+[aria-expanded="true"] .arrow { rotate: 180deg; }
+.body { padding: 10px 0 36px; color: var(--on-surface-variant); }
+.body p { max-width: 44em; margin-bottom: 14px; font-size: 18px; }
+.body :deep(b) { color: var(--on-surface); font-weight: 600; }
+.body :deep(a) { color: var(--on-surface); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.tip { display: flex; gap: 12px; padding: 16px 18px; border-radius: 20px; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 16px !important; }
+.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 24px; padding: clamp(16px, 2.6vw, 36px); border-radius: 28px; background: var(--surface-container-high); }
+figure { flex: 0 1 300px; }
+figure.wide { flex: 1 1 100%; max-width: 960px; }
+img { width: 100%; height: auto; border-radius: 20px; box-shadow: var(--float); }
+figcaption { margin-top: 12px; font-size: 15px; font-weight: 600; text-align: center; }
+@media (max-width: 640px) {
+    .step { padding-left: 0; }
+    .step::before { display: none; }
+    .number { position: static; flex: none; }
+}
+</style>
