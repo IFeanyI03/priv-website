@@ -1,0 +1,42 @@
+insert into auth.users values ('00000000-0000-0000-0000-00000000000a','a@test.example'),('00000000-0000-0000-0000-00000000000b','b@test.example');
+do $$
+declare first text; begin
+    set local role authenticated;
+    begin perform public.request_pin_unlock(); assert false, 'signed out'; exception when raise_exception then null; end;
+    perform set_config('test.uid','00000000-0000-0000-0000-00000000000a',true);
+    assert public.claim_pin_unlock() = 'none';
+    first := public.request_pin_unlock();
+    assert first ~ '^[0-9A-F]{4}-[0-9A-F]{4}$';
+    assert public.request_pin_unlock() = first, 'one open request';
+    assert public.claim_pin_unlock() = 'pending';
+    begin perform 1 from public.pin_unlock_requests; assert false, 'table readable'; exception when insufficient_privilege then null; end;
+    begin update public.pin_unlock_requests set status='approved'; assert false, 'self approval'; exception when insufficient_privilege then null; end;
+    reset role;
+    assert (select email from public.pin_unlock_requests where code=first) = 'a@test.example';
+    update public.pin_unlock_requests set status='approved' where code=first;
+    set local role authenticated;
+    perform set_config('test.uid','00000000-0000-0000-0000-00000000000b',true);
+    assert public.claim_pin_unlock() = 'none', 'approval belongs to one person';
+    perform set_config('test.uid','00000000-0000-0000-0000-00000000000a',true);
+    assert public.claim_pin_unlock() = 'approved';
+    assert public.claim_pin_unlock() = 'used', 'single use';
+    -- An old approval no longer works and does not block a new request.
+    first := public.request_pin_unlock();
+    reset role;
+    update public.pin_unlock_requests set status='approved' where code=first;
+    update public.pin_unlock_requests set decided_at=now()-interval '2 days' where code=first;
+    set local role authenticated;
+    assert public.claim_pin_unlock() = 'expired', 'approvals last a day';
+    reset role;
+    assert (select status from public.pin_unlock_requests where code=first) = 'approved', 'old approval not consumed';
+    set local role authenticated;
+    assert public.request_pin_unlock() <> first;
+    reset role;
+    update public.pin_unlock_requests set status='declined' where status='pending';
+    set local role authenticated;
+    assert public.claim_pin_unlock() = 'declined';
+    begin perform public.request_pin_unlock(); assert false, 'daily limit'; exception when raise_exception then null; end;
+    set local role anon;
+    begin perform public.request_pin_unlock(); assert false, 'anon'; exception when insufficient_privilege then null; end;
+end $$;
+select 'pin unlock requests passed';
