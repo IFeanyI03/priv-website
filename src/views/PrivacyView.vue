@@ -3,7 +3,7 @@
         <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
             Privacy Policy
         </h1>
-        <p class="text-white/40 mb-12 text-lg">Effective Date: April 2026</p>
+        <p class="text-white/40 mb-12 text-lg">Effective Date: December 2026</p>
 
         <div class="space-y-12">
             <section>
@@ -33,11 +33,35 @@
                 <p class="text-white/40 leading-relaxed text-lg">
                     <strong>No Sale of Data:</strong> We do not sell, rent, or
                     trade your personal data to any third parties.<br /><br />
-                    <strong>Third-Party Services:</strong> We share data only
+                    <strong>Third-Party Services:</strong> We share account data only
                     with <strong>Google</strong> (via the Chrome Identity API)
                     solely for the purpose of authenticating your identity
                     (OAuth) and synchronizing your encrypted vault across your
-                    devices.
+                    devices.<br /><br />
+                    <strong>Ads & Cookies:</strong> The Home, How to Use and
+                    Privacy pages of this website load Google AdSense. Google
+                    and its partners may use cookies and similar technology,
+                    and receive details such as your IP address and browser
+                    type, to show and measure ads, including ads based on your
+                    visits to this and other websites. You can turn off
+                    personalised ads in
+                    <a
+                        href="https://myadcenter.google.com/"
+                        target="_blank"
+                        rel="noopener"
+                        class="underline"
+                        >Google’s My Ad Center</a
+                    >
+                    and read
+                    <a
+                        href="https://policies.google.com/technologies/partner-sites"
+                        target="_blank"
+                        rel="noopener"
+                        class="underline"
+                        >how Google uses this data</a
+                    >. We don’t load AdSense on pages where you enter your PIN,
+                    open shared logins or manage your account, and we never give
+                    advertisers your vault data.
                 </p>
             </section>
 

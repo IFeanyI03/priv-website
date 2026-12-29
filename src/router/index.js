@@ -7,6 +7,7 @@ import ShareView from "../views/ShareView.vue";
 import ManageAccessView from "../views/ManageAccessView.vue";
 import DeleteAccountView from "../views/DeleteAccountView.vue";
 import NotFoundView from "../views/NotFoundView.vue";
+import { guardAds } from "../utils/ads";
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,11 +15,13 @@ const router = createRouter({
         {
             path: "/",
             name: "home",
+            meta: { ads: true },
             component: HomeView,
         },
         {
             path: "/privacy",
             name: "privacy",
+            meta: { ads: true },
             component: PrivacyView,
         },
         {
@@ -29,6 +32,7 @@ const router = createRouter({
         {
             path: "/how-to-use",
             name: "usage",
+            meta: { ads: true },
             component: UsageView,
         },
         {
@@ -57,5 +61,7 @@ const router = createRouter({
         return { top: 0, behavior: "smooth" };
     },
 });
+
+guardAds(router);
 
 export default router;
